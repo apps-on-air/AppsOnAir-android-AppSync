@@ -2,7 +2,6 @@ package com.appsonair.appsync.services
 
 import android.app.Application
 import android.content.Context
-import android.content.Intent
 import android.util.Log
 import com.appsonair.appsync.BuildConfig
 import com.appsonair.appsync.R
@@ -47,10 +46,7 @@ class AppSyncService {
                     val isMaintenance = jsonObject.getBoolean("isMaintenance")
                     if (isMaintenance && showNativeUI) {
                         BlockingScreenGuard.require(MaintenanceActivity::class.java, myResponse)
-                        val intent = Intent(context, MaintenanceActivity::class.java)
-                        intent.putExtra("res", myResponse)
-                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        context.startActivity(intent)
+                        BlockingScreenGuard.show(context, MaintenanceActivity::class.java, myResponse)
                     } else if (isAndroidUpdate) {
                         val isAndroidForcedUpdate = updateData.getBoolean("isAndroidForcedUpdate")
                         val androidBuildNumber = updateData.getString("androidBuildNumber")
@@ -70,10 +66,7 @@ class AppSyncService {
                             BlockingScreenGuard.clear()
                         }
                         if (showNativeUI && isUpdate && (isAndroidForcedUpdate || isAndroidUpdate)) {
-                            val intent = Intent(context, AppUpdateActivity::class.java)
-                            intent.putExtra("res", myResponse)
-                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            context.startActivity(intent)
+                            BlockingScreenGuard.show(context, AppUpdateActivity::class.java, myResponse)
                         }
                     } else {
                         BlockingScreenGuard.clear()
