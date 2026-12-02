@@ -1,3 +1,8 @@
+## 1.3.0
+
+* Fixed the forced update and maintenance screens being bypassable: reopening the app from the launcher icon or a notification (for example when the launcher activity uses `launchMode="singleTask"`, the React Native default) no longer removes the screen. While a forced update or maintenance is active, the screen is shown again whenever an app screen comes to the foreground.
+* `AppUpdateActivity` and `MaintenanceActivity` now use `launchMode="singleTop"`, so repeated launches reuse the open screen instead of stacking copies.
+
 ## 1.2.2
 
 * Fixed excessive memory use when loading the maintenance image: it is now downsampled to the icon size, the download has timeouts and is cached, and failures no longer crash the app or clear the default icon.
