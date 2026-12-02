@@ -1,5 +1,6 @@
 package com.appsonair.appsync.activities
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
@@ -74,6 +75,16 @@ class MaintenanceActivity : AppCompatActivity() {
         }
 
         onBackPressedDispatcher.addCallback(this, callback)
+    }
+
+    // singleTop: a relaunch reuses this instance; redraw only if the maintenance data changed.
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val data = intent.getStringExtra("res")
+        if (!data.isNullOrEmpty() && data != this.intent.getStringExtra("res")) {
+            setIntent(intent)
+            recreate()
+        }
     }
 
     override fun onDestroy() {

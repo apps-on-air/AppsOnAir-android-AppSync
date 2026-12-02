@@ -8,10 +8,12 @@
         <activity
             android:name="com.appsonair.appsync.activities.AppUpdateActivity"
             android:exported="false"
+            android:launchMode="singleTop"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <activity
             android:name="com.appsonair.appsync.activities.MaintenanceActivity"
             android:exported="false"
+            android:launchMode="singleTop"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
     </application>
 

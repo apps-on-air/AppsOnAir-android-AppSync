@@ -1,5 +1,6 @@
 package com.appsonair.appsync.services
 
+import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.util.Log
@@ -45,6 +46,7 @@ class AppSyncService {
                     val isAndroidUpdate = updateData.getBoolean("isAndroidUpdate")
                     val isMaintenance = jsonObject.getBoolean("isMaintenance")
                     if (isMaintenance && showNativeUI) {
+                        BlockingScreenGuard.require(MaintenanceActivity::class.java, myResponse)
                         val intent = Intent(context, MaintenanceActivity::class.java)
                         intent.putExtra("res", myResponse)
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -61,12 +63,20 @@ class AppSyncService {
                             buildNum = androidBuildNumber.toInt()
                         }
                         val isUpdate = versionCode < buildNum
+                        // Only a forced update blocks the app; an optional one can be dismissed.
+                        if (showNativeUI && isUpdate && isAndroidForcedUpdate) {
+                            BlockingScreenGuard.require(AppUpdateActivity::class.java, myResponse)
+                        } else {
+                            BlockingScreenGuard.clear()
+                        }
                         if (showNativeUI && isUpdate && (isAndroidForcedUpdate || isAndroidUpdate)) {
                             val intent = Intent(context, AppUpdateActivity::class.java)
                             intent.putExtra("res", myResponse)
                             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                             context.startActivity(intent)
                         }
+                    } else {
+                        BlockingScreenGuard.clear()
                     }
 
                     // Creating a new object with modified keys
@@ -144,6 +154,7 @@ class AppSyncService {
             callBack: UpdateCallBack? = null
         ) {
             Debounce.debounce {
+                (context.applicationContext as? Application)?.let { BlockingScreenGuard.install(it) }
                 val applicationId: String = CoreService.getAppId(context)
                 appId = applicationId
 

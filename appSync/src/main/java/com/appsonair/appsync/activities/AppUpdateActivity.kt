@@ -114,4 +114,14 @@ class AppUpdateActivity : AppCompatActivity() {
 
         onBackPressedDispatcher.addCallback(this, callback)
     }
+
+    // singleTop: a relaunch reuses this instance; redraw only if the update data changed.
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val data = intent.getStringExtra("res")
+        if (!data.isNullOrEmpty() && data != this.intent.getStringExtra("res")) {
+            setIntent(intent)
+            recreate()
+        }
+    }
 }
