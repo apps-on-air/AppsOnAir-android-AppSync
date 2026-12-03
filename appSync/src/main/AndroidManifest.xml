@@ -15,6 +15,11 @@
             android:exported="false"
             android:launchMode="singleTop"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+
+        <provider
+            android:name="com.appsonair.appsync.services.AppSyncInitProvider"
+            android:authorities="${applicationId}.appsonair-appsync-init"
+            android:exported="false" />
     </application>
 
 </manifest>
