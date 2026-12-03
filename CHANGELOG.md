@@ -1,8 +1,11 @@
+## 1.3.1
+
+* Fixed the update and maintenance screens opening in a separate task, which showed the app twice in the Recent screen when the host's task affinity differs from the package name (for example Flutter's default `android:taskAffinity=""`). The screens now open in the host app's current task.
+
 ## 1.3.0
 
 * Fixed the forced update and maintenance screens being bypassable: reopening the app from the launcher icon or a notification (for example when the launcher activity uses `launchMode="singleTask"`, the React Native default) no longer removes the screen. While a forced update or maintenance is active, the screen is shown again whenever an app screen comes to the foreground.
 * `AppUpdateActivity` and `MaintenanceActivity` now use `launchMode="singleTop"`, so repeated launches reuse the open screen instead of stacking copies.
-* Fixed the update and maintenance screens opening in a separate task, which showed the app twice in the Recents screen when the host's task affinity differs from the package name (for example Flutter's default `android:taskAffinity=""`). The screens now open in the host app's current task.
 
 ## 1.2.2
 
